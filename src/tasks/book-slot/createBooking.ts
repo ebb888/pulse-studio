@@ -18,8 +18,7 @@ import { allowRequest, BOOKING_LIMIT, isTrapFilled } from './guards'
 
 // The fields a user fills in, as text. On any failure they go back to the form, so nothing is lost.
 // repairs: the ids of the repairs the user ticked (W6's repair choice); empty until W6.
-export type BookingValues = { timeSlot: string; name: string; email: string; note: string; repairs?: string[] }
-export type BookingField = Exclude<keyof BookingValues, 'repairs'>
+export type BookingValues = { timeSlot: string; name: string; email: string; note: string; workshop?: string; repairs?: string[] }
 
 export type BookingResult =
   | { ok: true; bookingId: number }
@@ -72,6 +71,7 @@ function readValues(formData: FormData): BookingValues {
     name: read(formData, 'name'),
     email: read(formData, 'email'),
     note: read(formData, 'note'),
+    workshop: read(formData, 'workshop'),
     repairs: formData.getAll('repairs').map(String).filter((id) => /^\d+$/.test(id)),
   }
 }
@@ -111,7 +111,22 @@ async function check(values: BookingValues, clinicSlug: string, { payload, now }
       errors.timeSlot = STARTED_MESSAGE
     }
   }
+const workshopId = Number(values.workshop)
 
+if (!values.workshop || !Number.isInteger(workshopId) || workshopId <= 0) {
+  errors.workshop = 'Choose a group class.'
+} else {
+  const workshop = await payload.findByID({
+    collection: 'workshops',
+    id: workshopId,
+    depth: 0,
+    disableErrors: true,
+  })
+
+  if (!workshop) {
+    errors.workshop = 'Choose an available group class.'
+  }
+}
   if (!values.name) errors.name = 'Enter your name.'
   else if (values.name.length > 100) errors.name = 'Your name can be at most 100 characters long.'
 
@@ -145,7 +160,11 @@ async function savedEarlier(payload: Payload, requestId: string | undefined): Pr
 // The answer for a form that was already saved: the same booking again, when it really is the same
 // booking. A form re-used for another time or another e-mail address (for example after Back) is not.
 function sameBooking(earlier: Booking, values: BookingValues): BookingResult {
-  if (earlier.timeSlot === Number(values.timeSlot) && earlier.email === values.email) {
+  if (
+  earlier.timeSlot === Number(values.timeSlot) &&
+  earlier.email === values.email &&
+  earlier.workshop === Number(values.workshop)
+) {
     return { ok: true, bookingId: earlier.id }
   }
   return { ok: false, message: FORM_USED_MESSAGE, values }
@@ -209,6 +228,7 @@ async function checkAndSave(formData: FormData, context: BookingContext): Promis
       collection: 'bookings',
       data: {
         timeSlot: Number(values.timeSlot),
+        workshop: Number(values.workshop),
         name: values.name,
         email: values.email,
         note: values.note || undefined,

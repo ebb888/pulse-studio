@@ -40,6 +40,7 @@ type BookingFormProps = {
   requestId: string
   // The clinic's repairs, the same records as the price list above the form. Used by W6 (below).
   repairs: Pick<Repair, 'id' | 'name' | 'price'>[]
+  workshops: { id: number; title: string; price: number }[]
   // The member who is logged in, with the optional members' area on (src/lib/membersArea.ts): their
   // name ('' when their account has none) and their e-mail address, and nothing else. null when the
   // area is off or nobody is logged in, and then the form is the ordinary one.
@@ -152,6 +153,31 @@ export function BookingForm(props: BookingFormProps) {
         <input type="hidden" name="requestId" value={requestId} />
 
         <SlotPicker slots={slots} selected={values.timeSlot} error={errors.timeSlot} />
+                <div className="grid gap-2">
+          <Label htmlFor="workshop">
+            Choose your class (required)
+          </Label>
+          <select
+            id="workshop"
+            name="workshop"
+            required
+            defaultValue={values.workshop ?? ''}
+            className="min-h-11 rounded-frame border border-ink bg-canvas p-3"
+            {...problem('workshop')}
+          >
+            <option value="">Select a group class</option>
+            {props.workshops.map((workshop) => (
+              <option key={workshop.id} value={workshop.id}>
+                {workshop.title} — EUR {workshop.price}
+              </option>
+            ))}
+          </select>
+          {errors.workshop && (
+            <FieldError id="workshop-error">
+              {errors.workshop}
+            </FieldError>
+          )}
+        </div>
 
         <div className="grid gap-2">
           <Label htmlFor="name">
@@ -174,8 +200,8 @@ export function BookingForm(props: BookingFormProps) {
           <Label htmlFor="note">
             Note <span className="font-normal text-ink-soft">(optional)</span>
           </Label>
-          <p id="note-hint" className="text-ink-soft">For example, what is wrong with your bicycle. At most 500 characters.</p>
-          <Textarea
+<p id="note-hint" className="text-ink-soft">Let us know if this is your first class or if you have any questions. At most 500 characters.</p>        
+  <Textarea      
             id="note"
             name="note"
             defaultValue={values.note}

@@ -387,6 +387,10 @@ export interface Booking {
   email: string;
   note?: string | null;
   /**
+   * The group class selected by the participant.
+   */
+  workshop?: (number | null) | Workshop;
+  /**
    * The member who was logged in when they booked (members' area only).
    */
   member?: (number | null) | Member;
@@ -694,6 +698,7 @@ export interface BookingsSelect<T extends boolean = true> {
   name?: T;
   email?: T;
   note?: T;
+  workshop?: T;
   member?: T;
   requestId?: T;
   updatedAt?: T;
