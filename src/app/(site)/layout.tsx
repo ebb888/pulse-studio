@@ -2,7 +2,7 @@
 // the page itself in <main>, and the footer. The admin (/admin) has its own frame in (payload).
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
-import { Hanken_Grotesk } from 'next/font/google'
+import { Space_Grotesk } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
@@ -11,7 +11,7 @@ import './globals.css'
 
 // Hanken Grotesk, free to share (SIL Open Font Licence). next/font downloads it once, while the site is
 // built, and serves it from this site itself: no request to Google from the user's browser.
-const hanken = Hanken_Grotesk({
+const hanken = Space_Grotesk({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-hanken-grotesk',

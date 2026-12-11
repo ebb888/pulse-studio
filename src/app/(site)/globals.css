@@ -40,32 +40,32 @@
 
 @theme {
   /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
-  --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  --color-ink: #19221e;
+  --color-ink-soft: #52635a;
+  --color-canvas: #f6f5ef;
+  --color-line: #d3dbd0;
+  --color-link: #356044;
+  --color-focus: #356044;
+  --color-blue-tint: #e8eee7;
 
-  --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
-  --color-yellow: #ffcf11;
-  --color-yellow-tint: #ffeeac;
-  --color-yellow-wash: #fff9df;
+  --color-mint: #d7edaf;
+  --color-mint-tint: #e5f2ce;
+  --color-mint-wash: #f0f6e8;
+  --color-purple: #71866b;
+  --color-purple-tint: #c5d3bf;
+  --color-purple-wash: #eef2eb;
+  --color-coral: #b83e35;
+  --color-coral-tint: #f2c5bd;
+  --color-coral-wash: #fff0ed;
+  --color-yellow: #e5ba55;
+  --color-yellow-tint: #f5e1ad;
+  --color-yellow-wash: #fff8e6;
 
-  /* The site's signature colour: offsets behind framed items, the marker on the current page. */
+  /* Pulse Studio brand */
   --color-brand: var(--color-mint);
 
-  /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
-  --color-success: var(--color-mint);
+  /* States */
+  --color-success: #356044;
   --color-success-wash: var(--color-mint-wash);
   --color-warning: var(--color-yellow);
   --color-warning-wash: var(--color-yellow-wash);
