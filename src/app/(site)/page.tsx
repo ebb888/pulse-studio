@@ -41,9 +41,9 @@ export default async function HomePage() {
         image={imageFrom(picture)}
         actions={
           <>
-            <ButtonLink href="/workshops" size="lg">Find a workshop</ButtonLink>
+            <ButtonLink href="/workshops" size="lg">Explore classes</ButtonLink>
             <ButtonLink href={clinic ? `/clinics/${clinic.slug}` : '/clinics'} variant="secondary" size="lg">
-              Repair clinic
+              Book a class
             </ButtonLink>
           </>
         }
@@ -53,9 +53,9 @@ export default async function HomePage() {
         <h2 id="choose" className="text-2xl">What would you like to do?</h2>
         <div className="grid gap-block md:grid-cols-2">
           <div className="framed grid content-start gap-4 p-6 offset-purple sm:p-8">
-            <Badge tone="purple">Learn it yourself</Badge>
-            <h3 className="text-xl">Find a workshop</h3>
-            <p>Short maintenance workshops in small groups. Choose a topic:</p>
+            <Badge tone="purple">Find your balance</Badge>
+            <h3 className="text-xl">Find your class</h3>
+            <p>Discover our group classes in a welcoming studio. Choose from yoga, pilates and strength training, at your own pace.</p>
             <ul className="flex flex-wrap gap-2">
               {topics.map((topic) => (
                 <li key={topic.id}>
