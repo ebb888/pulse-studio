@@ -19,7 +19,7 @@ import { allowRequest, BOOKING_LIMIT, isTrapFilled } from './guards'
 // The fields a user fills in, as text. On any failure they go back to the form, so nothing is lost.
 // repairs: the ids of the repairs the user ticked (W6's repair choice); empty until W6.
 export type BookingValues = { timeSlot: string; name: string; email: string; note: string; workshop?: string; repairs?: string[] }
-
+export type BookingField = Exclude<keyof BookingValues, 'repairs'>
 export type BookingResult =
   | { ok: true; bookingId: number }
   | {
