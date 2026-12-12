@@ -57,7 +57,15 @@ export const Bookings: CollectionConfig = {
       name: 'note',
       type: 'textarea',
     },
-    // Add new booking fields here.
+    {
+  name: 'workshop',
+  label: 'Group class',
+  type: 'relationship',
+  relationTo: 'workshops',
+  admin: {
+    description: 'The group class selected by the participant.',
+  },
+},
 
     // The optional members' area (src/lib/membersArea.ts): the member who was logged in when they
     // booked. Only the booking form's server code fills it in, from the log-in cookie, never from what
