@@ -108,8 +108,10 @@ async function check(values: BookingValues, clinicSlug: string, { payload, now }
     if (!clinic || !slot || slot.clinic !== clinic.id) {
       errors.timeSlot = 'Choose one of the times on this page.'
     } else if (new Date(slot.startsAt) <= now) {
-      errors.timeSlot = STARTED_MESSAGE
-    }
+  errors.timeSlot = STARTED_MESSAGE
+} else if (!slot.workshop || slot.workshop !== Number(values.workshop)) {
+  errors.workshop = 'Choose the group class linked to this time slot.'
+}
   }
 const workshopId = Number(values.workshop)
 

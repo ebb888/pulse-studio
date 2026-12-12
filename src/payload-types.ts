@@ -359,6 +359,7 @@ export interface Clinic {
 export interface TimeSlot {
   id: number;
   clinic: number | Clinic;
+  workshop?: (number | null) | Workshop;
   startsAt: string;
   /**
    * How many bicycles can be booked in this time slot. The clinic takes 2.
@@ -682,6 +683,7 @@ export interface ClinicsSelect<T extends boolean = true> {
  */
 export interface TimeSlotsSelect<T extends boolean = true> {
   clinic?: T;
+  workshop?: T;
   startsAt?: T;
   places?: T;
   label?: T;

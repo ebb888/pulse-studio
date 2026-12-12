@@ -73,10 +73,13 @@ export default async function ClinicPage({ params }: Props) {
   }
 
   const slots = upcoming.docs.map((slot) => ({
-    id: slot.id,
-    label: formatSlotTime(slot.startsAt),
-    placesLeft: Math.max(0, slot.places - (taken.get(slot.id) ?? 0)),
-  }))
+  id: slot.id,
+  label: formatSlotTime(slot.startsAt),
+  placesLeft: Math.max(0, slot.places - (taken.get(slot.id) ?? 0)),
+  workshopId: typeof slot.workshop === 'number'
+    ? slot.workshop
+    : slot.workshop?.id,
+}))
 
   const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
 

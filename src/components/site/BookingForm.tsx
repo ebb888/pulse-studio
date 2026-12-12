@@ -17,7 +17,7 @@
 //
 // What to change for your own site: the labels and the words. Keep the hidden fields and the notice.
 import { unstable_rethrow } from 'next/navigation'
-import { createContext, use, useActionState, useEffect, useRef } from 'react'
+import { createContext, use, useActionState, useEffect, useRef, useState } from 'react'
 import { BookingProblem } from '@/components/site/BookingProblem'
 import { BookingSubmitButton } from '@/components/site/BookingSubmitButton'
 import { FieldError } from '@/components/site/FieldError'
@@ -117,7 +117,9 @@ export function BookingForm(props: BookingFormProps) {
   // After a send that did not save, what they really typed comes back instead.
   const values = failed?.values ?? (member ? { ...EMPTY, name: member.name, email: member.email } : EMPTY)
   const errors: Partial<Record<BookingField, string>> = failed?.errors ?? {}
-
+const [selectedSlot, setSelectedSlot] = useState(values.timeSlot)
+const activeSlot = slots.find((slot) => String(slot.id) === selectedSlot)
+const availableWorkshops = props.workshops.filter((workshop) => workshop.id === activeSlot?.workshopId)
   // After a failed send, move the keyboard focus to the box at the top: a screen reader reads it out,
   // and the next Tab reaches the first link in it.
   const summary = useRef<HTMLDivElement>(null)
@@ -152,8 +154,12 @@ export function BookingForm(props: BookingFormProps) {
         <input type="hidden" name="clinic" value={clinic} />
         <input type="hidden" name="requestId" value={requestId} />
 
-        <SlotPicker slots={slots} selected={values.timeSlot} error={errors.timeSlot} />
-                <div className="grid gap-2">
+<SlotPicker
+  slots={slots}
+  selected={selectedSlot}
+  error={errors.timeSlot}
+  onChange={setSelectedSlot}
+/>                <div className="grid gap-2">
           <Label htmlFor="workshop">
             Choose your class (required)
           </Label>
@@ -161,12 +167,13 @@ export function BookingForm(props: BookingFormProps) {
             id="workshop"
             name="workshop"
             required
+            key={selectedSlot}
             defaultValue={values.workshop ?? ''}
             className="min-h-11 rounded-frame border border-ink bg-canvas p-3"
             {...problem('workshop')}
           >
             <option value="">Select a group class</option>
-            {props.workshops.map((workshop) => (
+            {availableWorkshops.map((workshop) => (
               <option key={workshop.id} value={workshop.id}>
                 {workshop.title} — EUR {workshop.price}
               </option>
