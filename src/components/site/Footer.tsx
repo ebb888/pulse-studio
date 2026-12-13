@@ -17,7 +17,7 @@ const INFO_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="mt-section bg-ink text-canvas">
+    <footer className="mt-section bg-[#19251f] text-[#ffffff] [&_a]:!text-white">
 
       <div className="mx-auto grid max-w-page gap-10 px-gutter py-14 sm:grid-cols-[2fr_1fr_1fr]">
 
@@ -25,27 +25,27 @@ export function Footer() {
 
           <Link
             href="/"
-            className="flex w-fit items-center gap-3"
+            className="flex w-fit items-center gap-3 !text-white"
           >
 
-            <span className="flex size-10 items-center justify-center rounded-xl bg-canvas text-ink">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-[#ffffff] text-[#19251f]">
               <Activity
                 size={26}
                 aria-hidden="true"
               />
             </span>
 
-            <span className="font-heading text-2xl font-black">
+            <span className="font-heading text-2xl font-black text-white">
               {SITE_NAME}
             </span>
 
           </Link>
 
-          <p className="text-xl font-semibold">
+          <p className="text-xl font-semibold text-white">
             Find your way to move.
           </p>
 
-          <p className="max-w-[38ch] opacity-80">
+          <p className="max-w-[38ch] text-[#e2e8e3]">
             A welcoming space for movement, strength
             and balance. Discover group classes and
             make time for yourself at PULSE Studio.
@@ -58,7 +58,7 @@ export function Footer() {
           className="grid content-start gap-4"
         >
 
-          <h2 className="text-sm font-bold uppercase tracking-[0.08em]">
+          <h2 className="text-sm font-bold uppercase tracking-[0.08em] text-white">
             Explore
           </h2>
 
@@ -68,7 +68,7 @@ export function Footer() {
               <li key={href}>
                 <Link
                   href={href}
-                  className="opacity-80 hover:opacity-100 hover:underline"
+                  className="!text-white underline-offset-4 hover:underline focus-visible:outline-white"
                 >
                   {label}
                 </Link>
@@ -84,7 +84,7 @@ export function Footer() {
           className="grid content-start gap-4"
         >
 
-          <h2 className="text-sm font-bold uppercase tracking-[0.08em]">
+          <h2 className="text-sm font-bold uppercase tracking-[0.08em] text-white">
             Information
           </h2>
 
@@ -94,7 +94,7 @@ export function Footer() {
               <li key={href}>
                 <Link
                   href={href}
-                  className="opacity-80 hover:opacity-100 hover:underline"
+                  className="!text-white underline-offset-4 hover:underline focus-visible:outline-white"
                 >
                   {label}
                 </Link>
@@ -105,7 +105,7 @@ export function Footer() {
 
         </nav>
 
-        <div className="grid gap-2 border-t border-canvas/20 pt-6 text-sm opacity-80 sm:col-span-3">
+        <div className="grid gap-2 border-t border-[#64736a] pt-6 text-sm text-[#e2e8e3] sm:col-span-3">
 
           <p>
             © {new Date().getFullYear()} PULSE Studio.
