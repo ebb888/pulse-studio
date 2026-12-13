@@ -227,7 +227,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example morning-yoga. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   intro?: string | null;
@@ -257,7 +257,7 @@ export interface Topic {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example morning-yoga. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   description?: string | null;
@@ -277,7 +277,7 @@ export interface Workshop {
   id: number;
   title: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example morning-yoga. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   level: 'beginner' | 'intermediate';
@@ -328,7 +328,7 @@ export interface Clinic {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example morning-yoga. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
@@ -362,7 +362,7 @@ export interface TimeSlot {
   workshop?: (number | null) | Workshop;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * The maximum number of participants who can reserve this session. Set the capacity according to the selected group class.
    */
   places: number;
   label?: string | null;

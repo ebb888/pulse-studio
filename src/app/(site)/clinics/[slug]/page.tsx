@@ -1,3 +1,4 @@
+
 import { randomUUID } from 'node:crypto'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
@@ -9,7 +10,11 @@ import { ButtonLink } from '@/components/site/ButtonLink'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
 import { ParentLink } from '@/components/site/ParentLink'
-import { formatPrice, formatSlotTime, formatWhen, imageFrom } from '@/lib/format'
+import {
+  formatPrice,
+  formatSlotTime,
+  imageFrom,
+} from '@/lib/format'
 import { membersAreaOn, signedInMember } from '@/lib/membersArea'
 import config from '@/payload.config'
 
@@ -17,10 +22,13 @@ export const dynamic = 'force-dynamic'
 
 const CLINIC_IMAGE = 'pulse-studio-hero'
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = {
+  params: Promise<{ slug: string }>
+}
 
 const findClinic = cache(async (slug: string) => {
   const payload = await getPayload({ config })
+
   const found = await payload.find({
     collection: 'clinics',
     where: { slug: { equals: slug } },
@@ -28,13 +36,21 @@ const findClinic = cache(async (slug: string) => {
     limit: 1,
     joins: false,
   })
+
   return found.docs[0]
 })
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
   const clinic = await findClinic((await params).slug)
+
   if (!clinic) return {}
-  return { title: clinic.name, description: clinic.summary }
+
+  return {
+    title: clinic.name,
+    description: clinic.summary,
+  }
 }
 
 export default async function ClinicPage({ params }: Props) {
@@ -48,7 +64,9 @@ export default async function ClinicPage({ params }: Props) {
     collection: 'timeSlots',
     where: {
       clinic: { equals: clinic.id },
-      startsAt: { greater_than: new Date().toISOString() },
+      startsAt: {
+        greater_than: new Date().toISOString(),
+      },
     },
     sort: 'startsAt',
     depth: 0,
@@ -56,14 +74,20 @@ export default async function ClinicPage({ params }: Props) {
     joins: false,
   })
 
-  const booked = upcoming.docs.length === 0 ? { docs: [] } : await payload.find({
-    collection: 'bookings',
-    where: { timeSlot: { in: upcoming.docs.map((slot) => slot.id) } },
-    select: { timeSlot: true },
-    depth: 0,
-    pagination: false,
-    overrideAccess: true,
-  })
+  const booked = upcoming.docs.length === 0
+    ? { docs: [] }
+    : await payload.find({
+        collection: 'bookings',
+        where: {
+          timeSlot: {
+            in: upcoming.docs.map((slot) => slot.id),
+          },
+        },
+        select: { timeSlot: true },
+        depth: 0,
+        pagination: false,
+        overrideAccess: true,
+      })
 
   const taken = new Map<number, number>()
 
@@ -73,15 +97,20 @@ export default async function ClinicPage({ params }: Props) {
   }
 
   const slots = upcoming.docs.map((slot) => ({
-  id: slot.id,
-  label: formatSlotTime(slot.startsAt),
-  placesLeft: Math.max(0, slot.places - (taken.get(slot.id) ?? 0)),
-  workshopId: typeof slot.workshop === 'number'
-    ? slot.workshop
-    : slot.workshop?.id,
-}))
+    id: slot.id,
+    label: formatSlotTime(slot.startsAt),
+    placesLeft: Math.max(
+      0,
+      slot.places - (taken.get(slot.id) ?? 0),
+    ),
+    workshopId: typeof slot.workshop === 'number'
+      ? slot.workshop
+      : slot.workshop?.id,
+  }))
 
-  const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
+  const allFull =
+    slots.length > 0 &&
+    slots.every((slot) => slot.placesLeft === 0)
 
   const repairs = (await payload.find({
     collection: 'repairs',
@@ -99,7 +128,9 @@ export default async function ClinicPage({ params }: Props) {
 
   const picture = (await payload.find({
     collection: 'media',
-    where: { filename: { contains: CLINIC_IMAGE } },
+    where: {
+      filename: { contains: CLINIC_IMAGE },
+    },
     limit: 1,
   })).docs[0]
 
@@ -122,7 +153,7 @@ export default async function ClinicPage({ params }: Props) {
       />
 
       <PageTitle
-        title={clinic.name}
+        title="Your next session starts here."
         intro="Make time for movement. Choose an available session and reserve your spot at PULSE Studio."
         image={imageFrom(picture)}
         className="mt-3 sm:mt-4"
@@ -130,43 +161,79 @@ export default async function ClinicPage({ params }: Props) {
 
       <div className="grid gap-block lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
 
-        <section
+        <aside
           aria-labelledby="facts"
-          className="framed grid gap-4 p-6 offset-purple lg:col-start-2 lg:row-start-1"
+          className="grid gap-5 rounded-frame border border-line bg-mint-wash p-6 lg:col-start-2 lg:row-start-1"
         >
 
           <h2 id="facts" className="text-xl">
-            Session information
+            Good to know
           </h2>
 
-          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
+          <dl className="grid gap-4">
 
-            <dt className="text-ink-soft">When</dt>
+            <div>
+              <dt className="text-sm text-ink-soft">
+                Schedule
+              </dt>
 
-            <dd className="font-semibold">
-              {formatWhen(clinic)}
-            </dd>
+              <dd className="font-semibold">
+                Choose from our upcoming sessions.
+              </dd>
+            </div>
 
             {facts.place && (
-              <>
-                <dt className="text-ink-soft">Place</dt>
+              <div>
+                <dt className="text-sm text-ink-soft">
+                  Location
+                </dt>
 
-                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">
+                <dd className="font-semibold [overflow-wrap:anywhere]">
                   {facts.place}
                 </dd>
-              </>
+              </div>
             )}
+
+            <div>
+              <dt className="text-sm text-ink-soft">
+                Available sessions
+              </dt>
+
+              <dd className="text-3xl font-black">
+                {slots.filter((slot) => slot.placesLeft > 0).length}
+              </dd>
+            </div>
 
           </dl>
 
-        </section>
+          <div className="grid gap-2 border-t border-line pt-4">
+
+            <h3 className="font-bold">
+              Before your class
+            </h3>
+
+            <p>
+              Wear comfortable sportswear, bring water and
+              arrive a few minutes before your session.
+            </p>
+
+          </div>
+
+          <ButtonLink
+            href="/workshops"
+            variant="secondary"
+          >
+            Explore group classes
+          </ButtonLink>
+
+        </aside>
 
         <div className="grid content-start gap-block lg:col-start-1 lg:row-start-1">
 
           <section aria-labelledby="about" className="grid gap-3">
 
             <h2 id="about" className="text-2xl">
-              About our sessions
+              Move with us
             </h2>
 
             <p className="max-w-(--container-reading)">
@@ -177,27 +244,34 @@ export default async function ClinicPage({ params }: Props) {
 
           {workshops.length > 0 && (
 
-            <section aria-labelledby="prices" className="grid gap-3">
+            <section
+              aria-labelledby="prices"
+              className="grid gap-4"
+            >
 
               <h2 id="prices" className="text-2xl">
                 Class prices
               </h2>
 
-              <ul className="grid max-w-(--container-reading) divide-y divide-line border-y border-line">
+              <ul className="grid gap-3 sm:grid-cols-2">
 
                 {workshops.map((workshop) => (
 
                   <li
                     key={workshop.id}
-                    className="flex items-baseline justify-between gap-4 py-3"
+                    className="grid gap-3 rounded-frame border border-line bg-mint-wash p-5"
                   >
 
                     <span className="font-semibold">
                       {workshop.title}
                     </span>
 
-                    <span className="font-semibold whitespace-nowrap">
+                    <span className="text-3xl font-black">
                       {formatPrice(workshop.price)}
+                    </span>
+
+                    <span className="text-sm text-ink-soft">
+                      Per session
                     </span>
 
                   </li>
@@ -218,12 +292,21 @@ export default async function ClinicPage({ params }: Props) {
 
           <section
             aria-labelledby="book"
-            className="framed grid gap-5 p-5 offset-purple sm:p-8"
+            className="grid gap-5 rounded-frame border border-line bg-mint-wash p-5 sm:p-8"
           >
 
-            <h2 id="book" className="text-2xl">
-              Reserve your spot
-            </h2>
+            <div className="grid gap-2">
+
+              <h2 id="book" className="text-2xl">
+                Reserve your spot
+              </h2>
+
+              <p className="text-ink-soft">
+                Select an available time, choose your group
+                class and complete your reservation.
+              </p>
+
+            </div>
 
             {slots.length === 0 ? (
 
@@ -265,10 +348,10 @@ export default async function ClinicPage({ params }: Props) {
                 slots={slots}
                 requestId={randomUUID()}
                 workshops={workshops.map(({ id, title, price }) => ({
-  id,
-  title,
-  price,
-}))}
+                  id,
+                  title,
+                  price,
+                }))}
                 repairs={repairs.map(({ id, name, price }) => ({
                   id,
                   name,

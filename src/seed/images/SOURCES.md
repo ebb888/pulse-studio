@@ -1,18 +1,50 @@
-# Where the starter's images come from
 
-All six photos come from Wikimedia Commons. None shows a person. Each was resized to 1200 px wide (a JPEG, quality 78); nothing else was changed. When you use one, keep its line here: some licences require that you name the photographer and the licence.
+# Image sources – PULSE Studio
 
-Each photo was resized from the original and is shared under its own licence, as listed. The site's about page says the same, under "Photo credits", with each photo linked to its Commons page and each licence to its text (the seed writes it: `PHOTO_CREDITS` in `src/seed/seed.ts`).
+PULSE Studio uses images of fitness studios and exercise
+equipment. The selected images contain no visible people.
 
-When you replace them with images for your own site, use photos you are allowed to use (your own, or ones with an open licence) and record them here the same way. Never upload photos of people to this site.
+## PULSE Studio images
 
-| File | Shows | Original | Photographer | Licence |
-| --- | --- | --- | --- | --- |
-| `repair-a-puncture.jpg` | A puncture repair kit: tyre levers, patches, glue | [Puncture-repaire-kit.jpg](https://commons.wikimedia.org/wiki/File:Puncture-repaire-kit.jpg) | Björn Appel | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| `adjust-your-brakes.jpg` | A bicycle caliper brake | [Bicycle caliper brake 1.jpg](https://commons.wikimedia.org/wiki/File:Bicycle_caliper_brake_1.jpg) | Troy Sankey | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `service-a-gear-system.jpg` | A rear cassette and derailleur | [Rearbikegears.jpg](https://commons.wikimedia.org/wiki/File:Rearbikegears.jpg) | Thegreenj | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| `true-a-wheel.jpg` | A wheel in a truing stand in a workshop | [Bicycle wheel truing stand.jpg](https://commons.wikimedia.org/wiki/File:Bicycle_wheel_truing_stand.jpg) | Foxtod | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `workshop-tools.jpg` | A workshop wall of bicycle tools | [Bicycle repair tools, Bicycle Kitchen, Los Angeles.jpg](https://commons.wikimedia.org/wiki/File:Bicycle_repair_tools,_Bicycle_Kitchen,_Los_Angeles.jpg) | Downtowngal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `clinic-tools.jpg` | Hand tools and a patch kit laid out | [BicycleRepairTools.JPG](https://commons.wikimedia.org/wiki/File:BicycleRepairTools.JPG) | Gengiskanhg | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+The following images replace the original bicycle workshop
+images in the public website.
 
-Retrieved on 4 October 2026 through the Wikimedia Commons API, which reported the licences above.
+| File | Description | Creator | Original source |
+| --- | --- | --- | --- |
+| `morning-yoga.jpg` | Yoga mats and blocks in a studio | John Collins | [Unsplash](https://unsplash.com/photos/IqZ4LlU8_Cs) |
+| `pilates-flow.jpg` | Exercise mats in a minimalist studio | eran design | [Unsplash](https://unsplash.com/photos/PS2aiW-YOJI) |
+| `full-body-strength.jpg` | A rack of dumbbells | Jonathan Castañeda | [Unsplash](https://unsplash.com/photos/Yxwp9wsBW8Y) |
+| `mobility-stretch.jpg` | Exercise mats in an empty studio | Olga Pukhalskaya | [Unsplash](https://unsplash.com/photos/lnlhc2qj8BE) |
+| `pulse-studio-hero.jpg` | Modern pilates studio with reformer machines | Maverick Frame Studio | [Unsplash](https://unsplash.com/photos/modern-pilates-studio-with-reformer-machines-and-elegant-design-GQuXJnv4t60) |
+
+Intended licence: [Unsplash License](https://unsplash.com/license).
+
+The images are used for educational purposes in a fictional
+fitness studio website.
+
+The exact image sources and licences must be confirmed
+against the original download pages before final submission.
+
+## Original starter images
+
+The following images belong to the original Campus Cycle
+starter project. Their original credits are retained.
+
+| File | Original source | Photographer | Licence |
+| --- | --- | --- | --- |
+| `repair-a-puncture.jpg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Puncture-repaire-kit.jpg) | Björn Appel | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `adjust-your-brakes.jpg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bicycle_caliper_brake_1.jpg) | Troy Sankey | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `service-a-gear-system.jpg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rearbikegears.jpg) | Thegreenj | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `true-a-wheel.jpg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bicycle_wheel_truing_stand.jpg) | Foxtod | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `workshop-tools.jpg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bicycle_repair_tools,_Bicycle_Kitchen,_Los_Angeles.jpg) | Downtowngal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `clinic-tools.jpg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BicycleRepairTools.JPG) | Gengiskanhg | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+
+## Accessibility
+
+All images used on the public website have descriptive
+alternative text.
+
+## Project context
+
+PULSE Studio is a fictional website created for the
+course Building better websites.
