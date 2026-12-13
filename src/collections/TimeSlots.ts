@@ -7,7 +7,7 @@ import { positiveInteger } from './fields'
 /**
  * A time slot's start, written the way people in Brussels read it, for example "10 Oct 2026, 15:00".
  * The database stores every time in UTC (world time), which is one or two hours behind Brussels, so
- * showing the stored value as it is would put every clinic slot at the wrong hour.
+ * showing the stored value as it is would put every clinic slot at the wrong hour
  */
 export function brusselsTime(startsAt: string | Date | null | undefined): string {
   const date = new Date(startsAt ?? Number.NaN)
@@ -55,6 +55,13 @@ export const TimeSlots: CollectionConfig = {
       relationTo: 'clinics',
       required: true,
     },
+    {
+  name: 'workshop',
+  label: 'Group class',
+  type: 'relationship',
+  relationTo: 'workshops',
+  required: false,
+},
     {
       name: 'startsAt',
       type: 'date',

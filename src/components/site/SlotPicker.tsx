@@ -13,20 +13,20 @@ import { cn } from '@/lib/utils'
 // One time slot as the form needs it: worked out on the clinic page, from the slot and its bookings.
 export type SlotChoice = {
   id: number
-  // "Saturday 10 October, 15:00", in Brussels time (formatSlotTime in src/lib/format.ts).
   label: string
   placesLeft: number
+  workshopId?: number
 }
 
 type SlotPickerProps = {
   slots: SlotChoice[]
   // The slot chosen before the form came back with a problem, so the choice is kept.
-  selected?: string
+    selected?: string
   error?: string
+  onChange?: (slotId: string) => void
 }
 
-export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
-  return (
+export function SlotPicker({ slots, selected, error, onChange }: SlotPickerProps) {  return (
     // id="timeSlot": the error box's link to this group. It scrolls to the group with "Choose a time" at
     // the top (scroll-mt-6 keeps a little space above it). tabIndex -1 lets the link move the keyboard
     // focus onto the group (Tab never stops on it); the next Tab then reaches the first open slot.
@@ -58,6 +58,7 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
                   value={slot.id}
                   className="mt-1 size-5 shrink-0 accent-ink"
                   defaultChecked={selected === String(slot.id)}
+                  onChange={() => onChange?.(String(slot.id))}
                   disabled={full}
                   required
                 />
