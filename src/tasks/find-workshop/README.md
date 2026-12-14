@@ -1,78 +1,212 @@
-# Example task 1: find a workshop by topic and level
 
-A user who wants to learn a bicycle repair opens **Workshops**, picks a topic and a level, and gets the
-matching workshops. From a workshop they can open its topics; a topic's page lists every workshop on
-that topic.
+# Task 1: Find a suitable group class
+
+## User goal
+
+A visitor wants to find a suitable group class at
+PULSE Studio based on their interests and experience level.
+
+The visitor opens Group Classes, selects an activity
+and experience level, and views the matching classes.
+
+From a class detail page, the visitor can explore related
+activities or continue to the reservation schedule.
+
+## User journey
+
+1. Open Group Classes from the main navigation.
+2. Select an activity.
+3. Select an experience level.
+4. Press Find classes.
+5. Review the matching group classes.
+6. Open a class detail page.
+7. Review the price, schedule and group size.
+8. Explore related activities or continue to Reservations.
 
 ## Where it lives
 
-| File | What it does |
-|---|---|
-| `src/tasks/find-workshop/filters.ts` | Reads the filters from the address (`?topic=…&level=…`), leaves out anything it cannot use, and says the result in words |
-| `src/tasks/find-workshop/queries.ts` | Turns the filters into a question for the database (a Payload `where`) |
-| `src/app/(site)/workshops/page.tsx` | The list page: the filter form, the result line and the cards |
-| `src/app/(site)/workshops/[slug]/page.tsx` | One workshop's page, with a Back link to the same filtered list |
-| `src/app/(site)/topics/[slug]/page.tsx` | One topic's page, listing its workshops from the other side of the link |
-| `src/components/site/WorkshopFilters.tsx`, `WorkshopCard.tsx`, `TopicList.tsx`, `ParentLink.tsx` | The parts those pages are made of |
-| `tests/unit/filters.test.ts`, `tests/integration/find-workshop.test.tsx` | The tests |
+| File | Purpose |
+| --- | --- |
+| `src/tasks/find-workshop/filters.ts` | Reads and validates filters from the URL. |
+| `src/tasks/find-workshop/queries.ts` | Converts the selected filters into database queries. |
+| `src/app/(site)/workshops/page.tsx` | Displays the filter form and matching group classes. |
+| `src/app/(site)/workshops/[slug]/page.tsx` | Displays detailed information about a group class. |
+| `src/app/(site)/topics/[slug]/page.tsx` | Displays an activity and its related group classes. |
+| `src/components/site/WorkshopFilters.tsx` | Displays the activity and experience level filters. |
+| `src/components/site/WorkshopCard.tsx` | Displays the individual group class cards. |
+| `src/components/site/TopicList.tsx` | Displays related activities. |
+| `src/components/site/ParentLink.tsx` | Provides navigation back to the previous overview. |
+| `tests/unit/filters.test.ts` | Tests filter validation and processing. |
+| `tests/integration/find-workshop.test.tsx` | Tests the group class filtering functionality. |
 
-## Why it is built this way
+## Available activities
 
-- **The filters live in the web address.** The form uses `method="get"`, so choosing filters only
-  changes the address. A filtered list can then be shared and bookmarked, Back returns to it, and it
-  works without JavaScript.
-- **An address can say anything.** Someone can type `?level=expert`, or follow an old link to a topic
-  that was removed. The page leaves out what it cannot use and never crashes:
-  - an empty value, such as `?topic=` (what the form sends for "All topics"), means no filter;
-  - an unknown level, such as `?level=expert`, is ignored, so the list shows the workshops of every
-    level (and the form shows "All levels");
-  - an unknown topic, such as `?topic=unicycles`, gives an empty list with "No workshops match these
-    filters" and a **Clear filters** link. It is not a "page not found": the list itself still exists.
+PULSE Studio offers four activities:
 
-  Why the two differ: a level is one of a fixed set written in the code, so any other value can only
-  be a typing mistake, and leaving it out is safe. A topic is a record an editor can rename or remove,
-  so an unknown topic usually means an old link, and showing every workshop would pretend the topic
-  still had them.
-- **After "Apply filters" the page opens at the results** (`/workshops?…#results`), so on a phone the
-  user sees them without scrolling past the form again.
-- **An unknown workshop or topic page is a real "not found" (404)**: that page does not exist.
-- **Every fact comes from one place.** A workshop's level, day, times, price and group size are its
-  own fields; the place and the pricing rule are in the Site facts global (`/admin` → Site facts).
-  The description is only words about what you learn, so a price changed in /admin is right
-  everywhere at once.
+- Yoga
+- Pilates
+- Strength training
+- Mobility
 
-## Adapting it to your own site
+Visitors can also filter by experience level:
 
-Say your site lists concerts, and users filter them by genre and by city.
+- Beginner
+- Intermediate
 
-Change these three files:
+The activity options are managed through Payload CMS.
 
-1. **`filters.ts`**: your filters and their allowed values. Rename `topic` to `genre`, and replace
-   `LEVELS` with your own list (or check a city's slug the way a topic's slug is checked). Change
-   `filterSummary` so the result line reads well ("Showing jazz concerts in Ghent — 3 concerts").
-2. **`queries.ts`**: which field each filter checks. A many-to-many link (like a workshop's topics)
-   uses `in`; a single choice (like the level) uses `equals`.
-3. **`src/app/(site)/workshops/page.tsx`** (move it to your own address, for example
-   `src/app/(site)/concerts/page.tsx`): the collection it reads, its title and intro, and which
-   options the form offers.
+## Content model
 
-Then rename the components' labels ("Topic", "Level") and the card's facts in `WorkshopCard.tsx`.
+The informational task uses two main collections:
 
-These stay as they are, because they make the task work for every user:
+- `workshops`: group classes and their information.
+- `topics`: activities associated with group classes.
 
-- the plain GET form with a visible label above each field and an **Apply filters** button;
-- reading the address carefully, and the empty result with **Clear filters**;
-- the result line in words, which is also the browser tab's title (a screen reader reads it out when
-  the page opens);
-- the Back link that carries the filters (`filterQuery`);
-- `export const dynamic = 'force-dynamic'` on each page, so an editor's change shows at once;
-- the tests: change their names and values to your content, and keep what they check.
+A group class can belong to multiple activities.
 
-## Updating a site that already has the example content
+An activity can be associated with multiple group classes.
 
-The example content is added once per database. A database seeded before this task was added still
-has the gear workshop's "It ends by 15:00 at the latest." as a sentence in its description, and no
-"Ends at the latest" value. To bring it in line, open the workshop "Service a gear system" in /admin,
-set **Ends at the latest** to 15:00, and delete that sentence from the description. (Or start from a
-fresh database and seed it. `npm run seed -- --again` does not help here: it only adds records that
-are missing, and never changes one that exists.)
+This many-to-many relationship allows visitors to explore
+the content in both directions.
+
+For example, Morning Yoga is associated with both Yoga
+and Mobility.
+
+The internal collection names are retained for
+compatibility with the original project.
+
+## Filtering functionality
+
+The selected filters are stored in the URL.
+
+For example:
+
+`/workshops?topic=yoga&level=beginner`
+
+The filter form uses the GET method.
+
+This means filtered results can be bookmarked, shared
+and reopened without requiring JavaScript.
+
+When visitors return from a class detail page, their
+previous filter selections are preserved.
+
+After submitting the filters, the browser navigates
+to the results section.
+
+## Handling invalid filters
+
+The website handles invalid or outdated filter values
+without crashing.
+
+- Empty values mean that no filter is applied.
+- Unsupported experience levels are ignored.
+- Unknown activities return an empty result.
+- Empty results offer a Clear filters link.
+- Unknown class or activity pages return a 404 page.
+
+The original filter validation and database query
+mechanisms are retained.
+
+## Group class information
+
+Each group class contains structured information:
+
+- Title
+- Summary
+- Description
+- Image
+- Experience level
+- Weekly schedule
+- Price
+- Maximum group size
+- Related activities
+
+The information is managed through Payload CMS.
+
+The location and pricing rule are stored in the
+shared Site facts global.
+
+Prices and schedules are displayed from their
+structured fields rather than repeated in descriptions.
+
+## Visual design
+
+The informational task follows the visual identity
+of PULSE Studio:
+
+- Dark green and soft neutral colours.
+- Space Grotesk typography.
+- Rounded cards and panels.
+- Studio and exercise equipment photography.
+- Clear information hierarchy.
+- Prominent class prices.
+- Consistent navigation and buttons.
+
+The group class detail pages provide a clear
+connection to the Reservations page.
+
+## Accessibility
+
+The filter form uses visible labels and native
+selection controls.
+
+The results section has a descriptive heading.
+
+The page title reflects the selected filters
+and matching results where applicable.
+
+Images include descriptive alternative text.
+
+The layout is designed for desktop and mobile
+screen sizes.
+
+Keyboard navigation and mobile usability must
+be verified during final testing.
+
+## Analytics
+
+The existing `filter_used` analytics event is
+retained.
+
+When analytics is enabled, this event records
+the selected activity and experience level.
+
+Personal contact information is not included
+in the filter event.
+
+## Testing
+
+The informational task should be tested for:
+
+- Displaying all group classes.
+- Filtering by activity.
+- Filtering by experience level.
+- Combining both filters.
+- Clearing active filters.
+- Handling empty results.
+- Handling invalid filter values.
+- Opening a group class detail page.
+- Returning to the original filtered results.
+- Navigating from a class to a related activity.
+- Navigating from an activity to its related classes.
+- Continuing to the Reservations page.
+- Keyboard navigation.
+- Mobile usability.
+
+## Adaptation from the starter project
+
+The original workshop discovery task has been
+adapted into a group class discovery experience
+for PULSE Studio.
+
+The content, visual design, terminology and
+navigation have been updated.
+
+The original filtering mechanisms, URL behaviour,
+database relationships and accessibility features
+are retained.
+
+Existing CMS records are managed through the
+admin area. The seed does not overwrite existing
+editorial content.

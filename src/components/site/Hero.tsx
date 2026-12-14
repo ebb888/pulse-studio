@@ -1,34 +1,75 @@
-// What this is: the big opening of the home page: a short line above the title (the tagline), the
-// title, one or two sentences, the main actions and a photo. No slideshow: one clear message and the
-// two things a user comes to do. On a phone the photo goes below the text.
-//
-// What to change for your own site: the TAGLINE below. The title, text and photo come from the home
-// page's record and the media library in /admin; the actions from src/app/(site)/page.tsx.
+
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 
-// W4: put your own name in this tagline
-const TAGLINE = 'Bicycle workshops on campus · a site by the Campus Cycle team'
+const TAGLINE = 'Movement · Strength · Balance'
 
 type HeroProps = {
   title: string
   text?: string | null
   actions?: ReactNode
-  image?: { src: string; alt: string; width: number; height: number } | null
+  image?: {
+    src: string
+    alt: string
+    width: number
+    height: number
+  } | null
 }
 
-export function Hero({ title, text, actions, image }: HeroProps) {
+export function Hero({
+  title,
+  text,
+  actions,
+  image,
+}: HeroProps) {
   return (
     <section className="grid items-center gap-block rounded-panel bg-mint-wash p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-14">
-      <div className="grid gap-5">
-        <p className="text-sm font-bold tracking-[0.08em] text-ink-soft uppercase">{TAGLINE}</p>
-        <h1 className="text-4xl">{title}</h1>
-        {text && <p className="max-w-[46ch] text-lg">{text}</p>}
-        {actions && <div className="mt-2 flex flex-wrap gap-3">{actions}</div>}
+
+      <div className="grid gap-6">
+
+        <div className="flex items-center gap-3">
+
+          <span
+            aria-hidden="true"
+            className="h-px w-8 bg-ink"
+          />
+
+          <p className="text-sm font-bold uppercase tracking-[0.12em] text-ink-soft">
+            {TAGLINE}
+          </p>
+
+        </div>
+
+        <h1 className="text-4xl font-black leading-[1.05] sm:text-5xl lg:text-6xl">
+          {title}
+        </h1>
+
+        {text && (
+          <p className="max-w-[46ch] text-lg leading-relaxed">
+            {text}
+          </p>
+        )}
+
+        {actions && (
+          <div className="mt-2 flex flex-wrap gap-3">
+            {actions}
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5 text-sm font-medium text-ink-soft">
+
+          <span>Yoga</span>
+          <span>Pilates</span>
+          <span>Strength</span>
+          <span>Mobility</span>
+
+        </div>
+
       </div>
+
       {image && (
-        // The frame and its solid offset are the course's look for a featured picture.
-        <div className="framed relative aspect-[4/3] overflow-hidden offset-purple [--offset-size:10px]">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-panel sm:aspect-[4/3] lg:aspect-[4/5]">
+
           <Image
             src={image.src}
             alt={image.alt}
@@ -37,8 +78,18 @@ export function Hero({ title, text, actions, image }: HeroProps) {
             sizes="(min-width: 1024px) 34rem, 100vw"
             className="object-cover"
           />
+
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6 pt-16">
+
+            <p className="text-sm font-medium uppercase tracking-[0.12em] text-white">
+              Your space to move.
+            </p>
+
+          </div>
+
         </div>
       )}
+
     </section>
   )
 }
